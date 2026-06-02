@@ -6,20 +6,26 @@ import java.sql.*;
 public class AdminDAO {
     Connection con;
 
-    public ResultSet gethallnumber(){
+    public int gethallnumber(){
         try {
             con=DateBaseConnection.getConnection();
             String l = "SELECT hallnumber FROM halls";
             PreparedStatement n1 = con.prepareStatement(l);
             ResultSet rs = n1.executeQuery();
+            while (rs.next()){
+                return rs.getInt("hallnumber");
+            }
+            rs.close();
             n1.close();
-            return rs;
+            DateBaseConnection.closedConnection();
+
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null,"Sorry try again Later");
             System.exit(0);
             System.out.println(e);
-            return null;
+            return 0;
         }
+        return -1;
     }
 
     public int addMovie(String Title, String genre, String Rating, String price, String email, String hallId, Date ShowTimw){
@@ -36,8 +42,9 @@ public class AdminDAO {
             p1.setDate(7, ShowTimw);
 
             int rows = p1.executeUpdate();
-            DateBaseConnection.closedConnection();
             p1.close();
+            DateBaseConnection.closedConnection();
+
             return rows;
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,"Sorry try again Later");
@@ -55,8 +62,9 @@ public class AdminDAO {
             p.setString(1,ShowTime);
             p.setString(2, Title);
             int row = p.executeUpdate();
-            DateBaseConnection.closedConnection();
             p.close();
+            DateBaseConnection.closedConnection();
+
             return row;
 
         } catch (Exception e) {
@@ -67,20 +75,25 @@ public class AdminDAO {
         }
     }
 
-    public ResultSet getTitle(){
+    public String getTitle(){
         try {
             con=DateBaseConnection.getConnection();
             String sql = "SELECT Title FROM Movie";
             PreparedStatement p = con.prepareStatement(sql);
             ResultSet rs = p.executeQuery();
-            p.close();
-            return rs;
+           while (rs.next()){
+               return rs.getString("Title");
+           }
+           rs.close();
+           p.close();
+           DateBaseConnection.closedConnection();
         }catch (Exception l){
             JOptionPane.showMessageDialog(null,"Sorry try again later");
             System.exit(0);
             System.out.println(l);
             return null;
         }
+        return null;
 
     }
 
@@ -91,7 +104,6 @@ public class AdminDAO {
             PreparedStatement p2 = con.prepareStatement(sql2);
             p2.setString(1,Title);
             ResultSet rs=p2.executeQuery();
-            p2.close();
             return rs;
 
         } catch (Exception e) {
@@ -142,10 +154,25 @@ public class AdminDAO {
         }
     }
 
-    
+    public int RemoveHall(String hallnum){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql3 = "DELETE FROM halls WHERE hallnumber=?";
+            PreparedStatement p3 = con.prepareStatement(sql3);
+            p3.setString(1, hallnum);
+            int row = p3.executeUpdate();
+            p3.close();
+            DateBaseConnection.closedConnection();
+            return row;
 
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
 
-
+        }
+    }
 
 
 
