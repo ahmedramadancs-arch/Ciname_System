@@ -3,10 +3,10 @@ package DAO;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-public class DataBaseConnection {
+public class DataBase {
 
     private static final String URL =
-            "jdbc:ucanaccess://D:\Acess file\Ciname1.accdb";
+            "jdbc:ucanaccess://D:/Systems/Ciname System v2/CinameSystem1.accdb";
 
     public static Connection getConnection() {
         try {
