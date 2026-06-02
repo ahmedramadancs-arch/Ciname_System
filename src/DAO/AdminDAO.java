@@ -174,6 +174,25 @@ public class AdminDAO {
         }
     }
 
+    public void addAction(String Action ,String email,String Date,String user){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql5 = "INSERT INTO Actions" + "(Action,email,Date,user)" + "VALUES(?,?,?,?)";
+            PreparedStatement p5 = con.prepareStatement(sql5);
+            p5.setString(1, Action);
+            p5.setString(2, email);
+            p5.setString(3, Date);
+            p5.setString(4, user);
+            p5.executeUpdate();
+            DateBaseConnection.closedConnection();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+        }
+    }
+
 
 
 }
