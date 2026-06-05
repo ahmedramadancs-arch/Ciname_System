@@ -62,19 +62,19 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
             Action=c.getSelectedItem().toString();
             switch (Action){
                 case "Booking Ticket":
-                    new BookingTicketFrames();
+                    //new BookingTicketFrames();
 
                     break;
                 case "Cancel Booking":
-                    new CancelBookingFrame();
+                   // new CancelBookingFrame();
 
                     break;
                 case "Show all the movies":
-                    new ShowallTheMovieFrame();
+                   // new ShowallTheMovieFrame();
 
                     break;
                 case "Show all Your Booking":
-                    new ShowAllYourBookingFrame();
+                   // new ShowAllYourBookingFrame();
 
                     break;
             }

@@ -33,7 +33,7 @@ public class MainFram extends JFrame implements ActionListener {
         l.setBounds(700,200,200,100);
         Enter.setBounds(590,350,160,60);
         Exist.setBounds(760,350,160,60);
-        c.setBounds(580,300,340,35);
+        c.setBounds(590,300,330,35);
         HomePanal.add(l);
         HomePanal.add(c);
         HomePanal.add(Enter);
