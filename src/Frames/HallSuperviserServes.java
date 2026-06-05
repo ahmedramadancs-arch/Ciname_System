@@ -1,11 +1,11 @@
 package Frames;
 
-
-
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import Frames.HallsSupervisors.*;
+import Frames.HallSupervisors.*;
+
+
 
 public class HallSuperviserServes extends JPanel implements ActionListener {
 
@@ -56,21 +56,29 @@ public class HallSuperviserServes extends JPanel implements ActionListener {
             Action=c.getSelectedItem().toString();
             switch (Action){
                 case "add Hall":
-                    new addHall(email,Action);
-
+                   addHall addHall= new addHall(email,Action,firm);
+                    firm.panel.add(addHall,"add Hall");
+                    firm.ShowPanal("add Hall");
                     break;
                 case "Remove Hall":
-                    new RemoveHall(email,Action);
-
+                    RemoveHall removeHall=new RemoveHall(email,Action,firm);
+                    firm.panel.add(removeHall,"Remove Hall");
+                    firm.ShowPanal("Remove Hall");
                     break;
                 case "Hall data display":
-                    new HallDateSisplay();
+                   HallDateSisplay hallDateSisplay= new HallDateSisplay(firm);
+                  // firm.panel.add(HallDateSisplay,"hall Display");
+                   firm.ShowPanal("hall Display");
                     break;
                 case "Chair Management":
-                    new ChairManagement(email,Action);
+                   ChairManagement chairManagement= new ChairManagement(email,Action,firm);
+                   firm.panel.add(chairManagement,"chair management");
+                   firm.ShowPanal("chair management");
                     break;
                 case "Change Movie Place":
-                    new ChangeMoviePlace(email,Action);
+                    ChangeMoviePlace changeMoviePlace=new ChangeMoviePlace(email,Action,firm);
+                    firm.panel.add(changeMoviePlace,"Change place");
+                    firm.ShowPanal("Change place");
                     break;
             }
 
