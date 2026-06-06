@@ -4,6 +4,10 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import Frames.*;
+import Frames.CustomerServes.BookingTicketPanal;
+import Frames.CustomerServes.CancelBookingPanal;
+import Frames.CustomerServes.ShowAllBookingPanal;
+import Frames.CustomerServes.ShowAllMoviePanal;
 
 
 public class CustomerSrevesPanal extends JPanel implements ActionListener {
@@ -62,20 +66,26 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
             Action=c.getSelectedItem().toString();
             switch (Action){
                 case "Booking Ticket":
-                    //new BookingTicketFrames();
-
+                    BookingTicketPanal bookingTicketPanal=new BookingTicketPanal(firm);
+                    firm.panel.add(bookingTicketPanal,"Booking Ticket");
+                    firm.ShowPanal("Booking Ticket");
                     break;
                 case "Cancel Booking":
-                   // new CancelBookingFrame();
+                    CancelBookingPanal cancelBookingPanal=new CancelBookingPanal(firm);
+                    firm.panel.add(cancelBookingPanal,"Cancel Booking");
+                    firm.ShowPanal("Cancel Booking");
 
                     break;
                 case "Show all the movies":
-                   // new ShowallTheMovieFrame();
+                    ShowAllMoviePanal showAllTheMoviePanal=new ShowAllMoviePanal(firm);
+                    firm.panel.add(showAllTheMoviePanal,"Show Movie");
+                    firm.ShowPanal("Show Movie");
 
                     break;
                 case "Show all Your Booking":
-                   // new ShowAllYourBookingFrame();
-
+                    ShowAllBookingPanal showAllBookingPanal=new ShowAllBookingPanal(firm);
+                    firm.panel.add(showAllBookingPanal,"Show Booking");
+                    firm.ShowPanal("Show Booking");
                     break;
             }
 
