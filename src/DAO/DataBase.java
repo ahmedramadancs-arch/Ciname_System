@@ -11,10 +11,10 @@ public class DataBase {
     public static Connection getConnection() {
         try {
             Connection con = DriverManager.getConnection(URL);
-            System.out.println("Connected Successfully");
+           // System.out.println("Connected Successfully");
             return con;
         } catch (Exception e) {
-            System.out.println("Connection Failed");
+           // System.out.println("Connection Failed");
             e.printStackTrace();
             return null;
         }

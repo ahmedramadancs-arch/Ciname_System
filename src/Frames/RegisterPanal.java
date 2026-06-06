@@ -1,5 +1,7 @@
 package Frames;
 
+import Serves.LoginServes.loginServes;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -26,10 +28,13 @@ public class RegisterPanal extends JPanel implements ActionListener {
     String roll;
     MainFram firm;
 
+    loginServes LoginServes;
+
 
     public RegisterPanal(String roll,MainFram firm) {
         this.roll = roll;
         this.firm=firm;
+        LoginServes =new loginServes(firm);
         this.setSize(2560, 1440);
         this.setLayout(null);
         String[] a = {"Male", "Female"};
@@ -198,6 +203,22 @@ public class RegisterPanal extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String pass = String.valueOf(p1.getPassword());
         String passagain = String.valueOf(p2.getPassword());
+
+        if(e.getSource()==b1){
+            if(pass.equals(passagain)){
+                LoginServes.Registor(roll,t1.getText(),t2.getText(),t3.getText(),t4.getText(),pass,c1.getSelectedItem().toString());
+
+            }else {
+                JOptionPane.showMessageDialog(null, "Make sure the passwords match.");
+
+            }
+        }else if (e.getSource()==b2){
+            firm.ShowPanal("Home");
+        }else if (e.getSource()==b3){
+            System.exit(0);
+        }
+
+
 
 
     }

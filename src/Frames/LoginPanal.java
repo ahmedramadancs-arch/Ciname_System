@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.time.LocalDate;
+import Serves.LoginServes.*;
 
 public class LoginPanal extends JPanel implements ActionListener {
 
@@ -17,11 +18,14 @@ public class LoginPanal extends JPanel implements ActionListener {
     String roll;
     LocalDate date;
     MainFram firm;
+    loginServes LoginServes ;
+
 
     public LoginPanal(String roll,MainFram Firm){
         this.date=LocalDate.now();
         this.roll=roll;
         this.firm=Firm;
+        LoginServes=new loginServes(firm);
         this.setLayout(null);
         j=new JTextField("Enter email");
         p=new JPasswordField();
@@ -84,6 +88,12 @@ public class LoginPanal extends JPanel implements ActionListener {
 
             }
         });
+        AdminServescPanal adminServescPanal=new AdminServescPanal(j.getText(),firm);
+        firm.getPanel().add(adminServescPanal,"Admin");
+        CustomerSrevesPanal customerSrevesPanal=new CustomerSrevesPanal(firm);
+        firm.getPanel().add(customerSrevesPanal,"Customer");
+        HallSuperviserServes hallSuperviserServes=new HallSuperviserServes(j.getText(),firm);
+        firm.getPanel().add(hallSuperviserServes,"Hall Supervisor");
 
         b.setFocusable(false);
         b2.setFocusable(false);
@@ -115,6 +125,7 @@ public class LoginPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b){
+            LoginServes.Login(roll,j.getText(),String.valueOf(p.getPassword()),roll,String.valueOf(date));
 
         }else if(e.getSource()==b2){
             RegisterPanal Register=new RegisterPanal(roll,firm);

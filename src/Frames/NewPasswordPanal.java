@@ -1,5 +1,7 @@
 package Frames;
 
+import Serves.LoginServes.loginServes;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,9 +21,11 @@ public class NewPasswordPanal extends JPanel implements ActionListener {
     JLabel l1;
     JLabel l2;
     MainFram firm;
+    loginServes LoginServes ;
     public NewPasswordPanal(String roll,MainFram firm){
         this.roll=roll;
         this.firm=firm;
+        LoginServes=new loginServes(firm);
         this.setSize(2560,1440);
         this.setLayout(null);
         l1=new JLabel("Change password");
@@ -125,6 +129,12 @@ public class NewPasswordPanal extends JPanel implements ActionListener {
         String pass=String.valueOf(p1.getPassword());
         String passagain=String.valueOf(p2.getPassword());
         if(e.getSource()==j1){
+            if (pass.equals(passagain)){
+                LoginServes.newPassword(roll,t1.getText(),pass);
+            }else {
+                JOptionPane.showMessageDialog(null,"Make sure the passwords match.");
+
+            }
 
         } else if (e.getSource()==j2) {
             System.exit(0);

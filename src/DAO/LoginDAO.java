@@ -1,5 +1,7 @@
 package DAO;
 
+import Frames.MainFram;
+
 import javax.swing.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,8 +10,14 @@ import java.sql.SQLException;
 
 public class LoginDAO {
     Connection con;
+    MainFram firm;
+
+    public LoginDAO(MainFram fram){
+        this.firm=fram;
+    }
 
     public void addadminLogin(String email, String password, String Type, String DateAndTime) {
+
         try {
             con = DateBaseConnection.getConnection();
             String sql = "SELECT*FROM AdmainRegister WHERE email=? AND Password=?";
@@ -30,6 +38,10 @@ public class LoginDAO {
                 rs.close();
                 p1.close();
                 DateBaseConnection.closedConnection();
+                JOptionPane.showMessageDialog(null,"Login Successfully");
+                JOptionPane.showMessageDialog(null,"Welcome");
+                firm.ShowPanal("Admin");
+
 
             } else {
                 JOptionPane.showMessageDialog(null, "email or Password are wrong");
@@ -43,6 +55,7 @@ public class LoginDAO {
     }
 
     public void addCustomerLogin(String email, String password, String Type, String DateAndTime) {
+
         try {
             con = DateBaseConnection.getConnection();
             String sql3 = "SELECT*FROM CustomerRegisterTable WHERE email=? AND Password=?";
@@ -63,6 +76,9 @@ public class LoginDAO {
                 p2.close();
                 rs1.close();
                 DateBaseConnection.closedConnection();
+                JOptionPane.showMessageDialog(null,"Login Successfully");
+                JOptionPane.showMessageDialog(null,"Welcome");
+                firm.ShowPanal("Customer");
 
             }else {
                 JOptionPane.showMessageDialog(null, "email or Password are wrong");
@@ -75,6 +91,7 @@ public class LoginDAO {
     }
 
     public void addHallSuperviserLogin(String email, String password, String Type, String DateAndTime) {
+
         try {
             con = DateBaseConnection.getConnection();
             String sql4="SELECT*FROM HallsSupervisorRegister WHERE email=? AND Password=?";
@@ -95,6 +112,9 @@ public class LoginDAO {
                 rs.close();
                 p1.close();
                 DateBaseConnection.closedConnection();
+                JOptionPane.showMessageDialog(null,"Login Successfully");
+                JOptionPane.showMessageDialog(null,"Welcome");
+                firm.ShowPanal("Hall Supervisor");
 
             } else {
                 JOptionPane.showMessageDialog(null, "email or Password are wrong");
@@ -123,6 +143,10 @@ public class LoginDAO {
             ps.close();
             DateBaseConnection.closedConnection();
 
+            JOptionPane.showMessageDialog(null, "The account was successfully created");
+            JOptionPane.showMessageDialog(null,"Now go back to Log in");
+            firm.ShowPanal("Login");
+
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Sorry try again Later");
             System.exit(0);
@@ -145,6 +169,9 @@ public class LoginDAO {
             ps.executeUpdate();
             ps.close();
             DateBaseConnection.closedConnection();
+            JOptionPane.showMessageDialog(null, "The account was successfully created");
+            JOptionPane.showMessageDialog(null,"Now go back to Log in");
+            firm.ShowPanal("Login");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Sorry try again Later");
@@ -168,6 +195,9 @@ public class LoginDAO {
             ps.executeUpdate();
             ps.close();
             DateBaseConnection.closedConnection();
+            JOptionPane.showMessageDialog(null, "The account was successfully created");
+            JOptionPane.showMessageDialog(null,"Now go back to Log in");
+            firm.ShowPanal("Login");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Sorry try again Later");
@@ -196,6 +226,9 @@ public class LoginDAO {
                 h2.close();
                 rs.close();
                 DateBaseConnection.closedConnection();
+                JOptionPane.showMessageDialog(null,"Updated Successfully");
+                JOptionPane.showMessageDialog(null,"Now go back to Log in");
+                firm.ShowPanal("Login");
 
             }
         }catch(SQLException e){
@@ -226,6 +259,9 @@ public class LoginDAO {
                     h2.close();
                     rs.close();
                     DateBaseConnection.closedConnection();
+                    JOptionPane.showMessageDialog(null,"Updated Successfully");
+                    JOptionPane.showMessageDialog(null,"Now go back to Log in");
+                    firm.ShowPanal("Login");
 
                 }
             }catch(SQLException e){
@@ -255,6 +291,9 @@ public class LoginDAO {
                     h2.close();
                     rs.close();
                     DateBaseConnection.closedConnection();
+                    JOptionPane.showMessageDialog(null,"Updated Successfully");
+                    JOptionPane.showMessageDialog(null,"Now go back to Log in");
+                    firm.ShowPanal("Login");
 
                 }
             }catch(SQLException e){
