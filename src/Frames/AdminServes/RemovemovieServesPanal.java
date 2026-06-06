@@ -1,19 +1,14 @@
 package Frames.AdminServes;
 
 import Frames.*;
+import Serves.AdminServes.RemoveMovie;
 
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
-import java.util.Locale;
+
 
 public class RemovemovieServesPanal extends JPanel implements ActionListener {
 
@@ -24,12 +19,13 @@ public class RemovemovieServesPanal extends JPanel implements ActionListener {
     LocalDate d;
     JTable t;
     MainFram firm;
-    Connection con;
+    RemoveMovie removeMovie;
 
     public RemovemovieServesPanal(String email,String Action,MainFram firm){
         this.email=email;
         this.Action=Action;
         this.firm=firm;
+        removeMovie=new RemoveMovie(firm);
         d=LocalDate.now();
         this.setSize(2560,1440);
         this.setLayout(null);
@@ -38,22 +34,8 @@ public class RemovemovieServesPanal extends JPanel implements ActionListener {
         l2.setBounds(675,700,250,60);
         this.add(l2);
         c=new JComboBox<>();
-        try {
-            String sql = "SELECT Title FROM Movie";
-            PreparedStatement p=con.prepareStatement(sql);
-            ResultSet rs=p.executeQuery();
-
-            while (rs.next()){
-                String name=rs.getString("Title");
-                c.addItem(name);
-
-            }
-            rs.close();
-            p.close();
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null,"Sorry try again later");
-            System.exit(0);
+        for (String Title:removeMovie.getTitle()){
+            c.addItem(Title);
         }
         b1=new JButton("Remove movie");
         b2=new JButton("Return to main menu");
@@ -93,6 +75,8 @@ public class RemovemovieServesPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
+            removeMovie.RemoveMovie(c.getSelectedItem().toString(),d,Action,email);
+
 
         } else if (e.getSource()==b2) {
             firm.ShowPanal("Home");

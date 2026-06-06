@@ -15,7 +15,7 @@ public class LoginPanal extends JPanel implements ActionListener {
     JPasswordField p;
     JLabel l, l2, l3, l4;
     JButton b, b2, b3, b4, b5;
-    String roll;
+    String roll,email;
     LocalDate date;
     MainFram firm;
     loginServes LoginServes ;
@@ -88,12 +88,7 @@ public class LoginPanal extends JPanel implements ActionListener {
 
             }
         });
-        AdminServescPanal adminServescPanal=new AdminServescPanal(j.getText(),firm);
-        firm.getPanel().add(adminServescPanal,"Admin");
-        CustomerSrevesPanal customerSrevesPanal=new CustomerSrevesPanal(firm);
-        firm.getPanel().add(customerSrevesPanal,"Customer");
-        HallSuperviserServes hallSuperviserServes=new HallSuperviserServes(j.getText(),firm);
-        firm.getPanel().add(hallSuperviserServes,"Hall Supervisor");
+
 
         b.setFocusable(false);
         b2.setFocusable(false);
@@ -125,9 +120,24 @@ public class LoginPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b){
-            LoginServes.Login(roll,j.getText(),String.valueOf(p.getPassword()),roll,String.valueOf(date));
+
+            email=j.getText();
+            AdminServescPanal adminServescPanal=new AdminServescPanal(j.getText(),firm);
+            firm.getPanel().add(adminServescPanal,"Admin");
+            CustomerSrevesPanal customerSrevesPanal=new CustomerSrevesPanal(firm);
+            firm.getPanel().add(customerSrevesPanal,"Customer");
+            HallSuperviserServes hallSuperviserServes=new HallSuperviserServes(j.getText(),firm);
+            firm.getPanel().add(hallSuperviserServes,"Hall Supervisor");
+
+            LoginServes.Login(roll,email,String.valueOf(p.getPassword()),roll,String.valueOf(date));
 
         }else if(e.getSource()==b2){
+            AdminServescPanal adminServescPanal=new AdminServescPanal(j.getText(),firm);
+            firm.getPanel().add(adminServescPanal,"Admin");
+            CustomerSrevesPanal customerSrevesPanal=new CustomerSrevesPanal(firm);
+            firm.getPanel().add(customerSrevesPanal,"Customer");
+            HallSuperviserServes hallSuperviserServes=new HallSuperviserServes(j.getText(),firm);
+            firm.getPanel().add(hallSuperviserServes,"Hall Supervisor");
             RegisterPanal Register=new RegisterPanal(roll,firm);
             firm.panel.add(Register,"Register");
             firm.ShowPanal("Register");
@@ -136,6 +146,12 @@ public class LoginPanal extends JPanel implements ActionListener {
         }else if(e.getSource()==b4){
             firm.ShowPanal("Home");
         } else if (e.getSource()==b5) {
+            AdminServescPanal adminServescPanal=new AdminServescPanal(j.getText(),firm);
+            firm.getPanel().add(adminServescPanal,"Admin");
+            CustomerSrevesPanal customerSrevesPanal=new CustomerSrevesPanal(firm);
+            firm.getPanel().add(customerSrevesPanal,"Customer");
+            HallSuperviserServes hallSuperviserServes=new HallSuperviserServes(j.getText(),firm);
+            firm.getPanel().add(hallSuperviserServes,"Hall Supervisor");
             NewPasswordPanal Password=new NewPasswordPanal(roll,firm);
             firm.panel.add(Password,"Password");
             firm.ShowPanal("Password");

@@ -203,7 +203,24 @@ public class HallSuperviserDAO {
 
     }
 
+    public int RemoveHall(String hallnum){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql3 = "DELETE FROM halls WHERE hallnumber=?";
+            PreparedStatement p3 = con.prepareStatement(sql3);
+            p3.setString(1, hallnum);
+            int row = p3.executeUpdate();
+            p3.close();
+            DateBaseConnection.closedConnection();
+            return row;
 
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
 
+        }
+    }
 
 }

@@ -1,6 +1,8 @@
 package Frames.AdminServes;
 
+import DAO.AdminDAO;
 import Frames.*;
+import Serves.AdminServes.addMovie;
 import com.toedter.calendar.JDateChooser;
 
 import javax.swing.*;
@@ -8,7 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
-import java.sql.Connection;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.util.Locale;
 
@@ -21,16 +23,18 @@ public class addMovieServesPanal extends JPanel implements ActionListener {
     JComboBox<String> c1, c2;
     JButton b1, b2, b3, b4;
     LocalDate d;
-    Connection con;
     MainFram firm;
 
     JDateChooser date;
+
+    addMovie addMovie1;
 
     public addMovieServesPanal(String email, String Action, MainFram firm) {
         this.Action = Action;
         d = LocalDate.now();
         this.email = email;
         this.firm = firm;
+        addMovie1=new addMovie(firm);
         this.setSize(2560, 1440);
         this.setLayout(null);
         j1 = new JLabel("Created by Ahmed Ramadan");
@@ -54,6 +58,10 @@ public class addMovieServesPanal extends JPanel implements ActionListener {
 
         date.setLocale(Locale.ENGLISH);
         date.setDateFormatString("dd-MM-yyyy");
+
+        for (String hall:addMovie1.getHallnum()){
+            c2.addItem(hall);
+        }
 
         j.setBounds(720, 220, 250, 60);
         t1.setBounds(540, 270, 500, 35);
@@ -141,7 +149,13 @@ public class addMovieServesPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == b1) {
-
+            try {
+                addMovie1.addMovie(date,t1.getText(),c1.getSelectedItem().toString(),t2.getText(),t3.getText(),email,c2.getSelectedItem().toString(),Action);
+            } catch (ParseException ex) {
+                JOptionPane.showMessageDialog(null,"Sorry try again Later");
+                System.exit(0);
+                System.out.println(e);
+            }
 
         } else if (e.getSource() == b2) {
             firm.ShowPanal("Home");

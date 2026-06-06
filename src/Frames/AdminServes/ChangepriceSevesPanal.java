@@ -1,6 +1,7 @@
 package Frames.AdminServes;
 
 import Frames.*;
+import Serves.AdminServes.ChangePrice;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -8,13 +9,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
+import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
-import java.util.Locale;
 
 
 public class ChangepriceSevesPanal extends JPanel implements ActionListener {
@@ -28,11 +24,13 @@ public class ChangepriceSevesPanal extends JPanel implements ActionListener {
     String Action,email;
     LocalDate d;
     MainFram firm;
+    ChangePrice changePrice;
 
     public ChangepriceSevesPanal(String Action,String email,MainFram firm) {
         this.Action=Action;
         this.email=email;
         this.firm=firm;
+        changePrice=new ChangePrice(firm);
         d=LocalDate.now();
         this.setSize(2560,1440);
         this.setLayout(null);
@@ -43,22 +41,9 @@ public class ChangepriceSevesPanal extends JPanel implements ActionListener {
 
         l1=new JLabel("Change price Serves");
         c=new JComboBox<>();
-        try {
-            String sql = "SELECT Title FROM Movie";
-            PreparedStatement p = con.prepareStatement(sql);
-            ResultSet rs = p.executeQuery();
-
-            while (rs.next()) {
-                String name = rs.getString("Title");
-                c.addItem(name);
-
-            }
-            rs.close();
-            p.close();
-        }catch (Exception l){
-            JOptionPane.showMessageDialog(null,"Sorry try again later");
-            System.exit(0);
-        }
+       for (String Title:changePrice.getTitle()){
+           c.addItem(Title);
+       }
 
         t1=new JTextField("New price");
         b1=new JButton("Change price");
@@ -117,7 +102,13 @@ public class ChangepriceSevesPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
-
+            try {
+                changePrice.ChangePrice1(c.getSelectedItem().toString(),t1.getText(),d,Action,email);
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null,"Sorry try again later");
+                System.exit(0);
+                System.out.println(ex);
+            }
 
         } else if (e.getSource()==b2) {
             firm.ShowPanal("Home");

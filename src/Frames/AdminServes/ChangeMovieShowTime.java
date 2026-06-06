@@ -1,24 +1,19 @@
 package Frames.AdminServes;
 
+import DAO.AdminDAO;
 import Frames.*;
+import Serves.AdminServes.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
 import java.util.Locale;
 
 import com.toedter.calendar.JDateChooser;
 
 public class ChangeMovieShowTime extends JPanel implements ActionListener {
     MainFram firm;
-    Connection con;
     String email, Action;
 
     JLabel j1, j2;
@@ -27,11 +22,13 @@ public class ChangeMovieShowTime extends JPanel implements ActionListener {
     JDateChooser date;
 
     LocalDate d = LocalDate.now();
+    ChangeMovieShowTime1 changeMovieShowTime1;
 
     public ChangeMovieShowTime(MainFram firm, String email, String Action) {
         this.firm = firm;
         this.email = email;
         this.Action = Action;
+        changeMovieShowTime1=new ChangeMovieShowTime1(firm);
         this.setSize(2560, 1440);
         this.setLayout(null);
         j1 = new JLabel("Created by Ahmed Ramadan");
@@ -45,6 +42,10 @@ public class ChangeMovieShowTime extends JPanel implements ActionListener {
         b4 = new JButton("Exit the program");
         date = new JDateChooser();
 
+        for(String Title:changeMovieShowTime1.getTitle()){
+            c1.addItem(Title);
+        }
+
 
         date.setLocale(Locale.ENGLISH);
         date.setDateFormatString("dd/MM/yyyy");
@@ -54,7 +55,7 @@ public class ChangeMovieShowTime extends JPanel implements ActionListener {
         date.setBounds(810, 270, 220, 30);
         b1.setBounds(540, 320, 500, 35);
         b2.setBounds(540, 370, 220, 30);
-        b4.setBounds(810, 370, 220, 30);
+        b4.setBounds(820, 370, 220, 30);
         b3.setBounds(540, 420, 500, 35);
 
         this.add(j2);
@@ -81,6 +82,7 @@ public class ChangeMovieShowTime extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == b1) {
+            changeMovieShowTime1.ChangeShowTime(date,d,c1.getSelectedItem().toString(),Action,email);
         } else if (e.getSource() == b2) {
             firm.ShowPanal("Home");
         } else if (e.getSource() == b3) {

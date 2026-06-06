@@ -2,33 +2,37 @@ package DAO;
 
 import javax.swing.*;
 import java.sql.*;
+import java.util.ArrayList;
 
 public class AdminDAO {
     Connection con;
 
-    public int gethallnumber(){
+    public ArrayList<String> gethallnumber(){
         try {
+            ArrayList<String> hallnum=new ArrayList<>();
             con=DateBaseConnection.getConnection();
             String l = "SELECT hallnumber FROM halls";
             PreparedStatement n1 = con.prepareStatement(l);
             ResultSet rs = n1.executeQuery();
             while (rs.next()){
-                return rs.getInt("hallnumber");
+                hallnum.add(rs.getString("hallnumber"));
             }
+
             rs.close();
             n1.close();
             DateBaseConnection.closedConnection();
+            return hallnum;
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null,"Sorry try again Later");
             System.exit(0);
             System.out.println(e);
-            return 0;
+            return null;
         }
-        return -1;
+
     }
 
-    public int addMovie(String Title, String genre, String Rating, String price, String email, String hallId, Date ShowTimw){
+    public int addMovie(String Title, String genre, String Rating, String price, String email, String hallId, Date ShowTime){
         try {
             con=DateBaseConnection.getConnection();
             String sql = "INSERT INTO Movie(Title,genre,Rating,Price,email,hallId,showTime) VALUES(?,?,?,?,?,?,?)";
@@ -39,7 +43,7 @@ public class AdminDAO {
             p1.setString(4, price);
             p1.setString(5, email);
             p1.setString(6, hallId);
-            p1.setDate(7, ShowTimw);
+            p1.setDate(7, ShowTime);
 
             int rows = p1.executeUpdate();
             p1.close();
@@ -75,25 +79,26 @@ public class AdminDAO {
         }
     }
 
-    public String getTitle(){
+    public ArrayList<String> getTitle(){
+        ArrayList<String> Title=new ArrayList<>();
         try {
             con=DateBaseConnection.getConnection();
             String sql = "SELECT Title FROM Movie";
             PreparedStatement p = con.prepareStatement(sql);
             ResultSet rs = p.executeQuery();
            while (rs.next()){
-               return rs.getString("Title");
+               Title.add(rs.getString("Title"));
            }
            rs.close();
            p.close();
            DateBaseConnection.closedConnection();
+           return Title;
         }catch (Exception l){
             JOptionPane.showMessageDialog(null,"Sorry try again later");
             System.exit(0);
             System.out.println(l);
             return null;
         }
-        return null;
 
     }
 
@@ -154,25 +159,7 @@ public class AdminDAO {
         }
     }
 
-    public int RemoveHall(String hallnum){
-        try {
-            con=DateBaseConnection.getConnection();
-            String sql3 = "DELETE FROM halls WHERE hallnumber=?";
-            PreparedStatement p3 = con.prepareStatement(sql3);
-            p3.setString(1, hallnum);
-            int row = p3.executeUpdate();
-            p3.close();
-            DateBaseConnection.closedConnection();
-            return row;
 
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null,"Sorry try again later");
-            System.exit(0);
-            System.out.println(e);
-            return 0;
-
-        }
-    }
 
     public void addAction(String Action ,String email,String Date,String user){
         try {
