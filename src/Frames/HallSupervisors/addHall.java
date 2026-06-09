@@ -3,11 +3,13 @@ package Frames.HallSupervisors;
 import Frames.*;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.time.LocalDate;
+import Serves.HallSupervisorServes.*;
 
 public class addHall extends JPanel implements ActionListener {
     JLabel l1,l2;
@@ -16,6 +18,7 @@ public class addHall extends JPanel implements ActionListener {
     String email,Action;
     LocalDate d;
     MainFram fram;
+    addHallServes addHallServess=new addHallServes();
 
     public addHall(String email,String Action,MainFram firm){
         this.email=email;
@@ -104,13 +107,15 @@ public class addHall extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
-
-
+            addHallServess.addHall(t1.getText(),t2.getText(),Action,email,d.toString(),"HallsSupervisor",Integer.parseInt(t2.getText()));
+            JOptionPane.showMessageDialog(null,"Hall add Successfully");
+            JOptionPane.showMessageDialog(null,"Now go back to Halls Supervisor services");
+            fram.ShowPanal("Hall Supervisor");
         }else if(e.getSource()==b2){
             fram.ShowPanal("Home");
 
         } else if (e.getSource()==b3) {
-            fram.ShowPanal("Hall Superviser");
+            fram.ShowPanal("Hall Supervisor");
 
         } else if (e.getSource()==b4) {
             System.exit(0);

@@ -1,17 +1,15 @@
 package Frames.HallSupervisors;
 
 
-import Frames.HallSuperviserServes;
 import Frames.*;
 
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
+import Serves.HallSupervisorServes.*;
 
 public class RemoveHall extends JPanel implements ActionListener {
     JLabel l1,l2;
@@ -20,14 +18,15 @@ public class RemoveHall extends JPanel implements ActionListener {
     Connection con;
     String email,Action;
     LocalDate d;
-    JTable t;
     MainFram fram;
+    RemoveHallServes removeHallServes;
 
     public RemoveHall(String email,String Action,MainFram fram){
         this.email=email;
         this.Action=Action;
         d=LocalDate.now();
         this.fram=fram;
+        removeHallServes=new RemoveHallServes(fram);
         this.setSize(2560,1440);
         this.setLayout(null);
         l1=new JLabel("Created by Ahmed Ramadan");
@@ -37,11 +36,14 @@ public class RemoveHall extends JPanel implements ActionListener {
         l2=new JLabel("Remove hall Serves");
         c=new JComboBox<>();
 
+        for(String hall:removeHallServes.getHallnum()){
+            c.addItem(hall);
+        }
+
         b1=new JButton("Remove Hall");
         b2=new JButton("Return to main menu");
         b3=new JButton("Return to main of Admin Serves");
         b4=new JButton("Exit the program");
-        t=new JTable();
 
         l2.setBounds(690,220,250,60);
         c.setBounds(520,270,450,35);
@@ -77,6 +79,13 @@ public class RemoveHall extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
+            try {
+                removeHallServes.deleteHall(c.getSelectedItem().toString(),Action,email,d.toString(),"HallsSupervisor");
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null,"Sorry try again later");
+                System.exit(0);
+                System.out.println(e);
+            }
 
         }else if(e.getSource()==b2){
             fram.ShowPanal("Home");

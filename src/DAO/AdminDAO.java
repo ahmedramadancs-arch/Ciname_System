@@ -109,6 +109,7 @@ public class AdminDAO {
             PreparedStatement p2 = con.prepareStatement(sql2);
             p2.setString(1,Title);
             ResultSet rs=p2.executeQuery();
+            DateBaseConnection.closedConnection();
             return rs;
 
         } catch (Exception e) {
@@ -177,6 +178,24 @@ public class AdminDAO {
             JOptionPane.showMessageDialog(null,"Sorry try again later");
             System.exit(0);
             System.out.println(e);
+        }
+    }
+
+    public ResultSet getTitlehall(String hallId){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql2 = "SELECT Title FROM Movie WHERE hallId=?";
+            PreparedStatement p2 = con.prepareStatement(sql2);
+            p2.setString(1,hallId);
+            ResultSet rs = p2.executeQuery();
+            DateBaseConnection.closedConnection();
+            return rs;
+        }catch (Exception e){
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return null;
+
         }
     }
 
