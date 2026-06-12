@@ -119,8 +119,9 @@ public class HallSuperviserDAO {
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,"Sorry try again Later");
-            System.exit(0);
-            System.out.println(e);
+            //System.exit(0);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
             return null;
         }
 
