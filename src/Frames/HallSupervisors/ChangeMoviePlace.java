@@ -2,6 +2,7 @@ package Frames.HallSupervisors;
 
 
 import Frames.*;
+import Serves.HallSupervisorServes.ChangeMoviePlaceServes;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -19,6 +20,7 @@ public class ChangeMoviePlace extends JPanel implements ActionListener {
 
     JButton b1,b2,b3,b4;
     MainFram fram;
+    ChangeMoviePlaceServes changeMoviePlaceServes;
 
 
 
@@ -27,6 +29,7 @@ public class ChangeMoviePlace extends JPanel implements ActionListener {
         this.Action=Action;
         d= LocalDate.now();
         this.fram=fram;
+        changeMoviePlaceServes=new ChangeMoviePlaceServes(fram);
         this.setSize(2560,1440);
         this.setLayout(null);
         l1=new JLabel("Created by Ahmed Ramadan");
@@ -39,8 +42,16 @@ public class ChangeMoviePlace extends JPanel implements ActionListener {
 
         b1=new JButton("Change Movie place");
         b2=new JButton("Return to main menu");
-        b3=new JButton("Return to main of Admin Serves");
+        b3=new JButton("Return to main of Hall Supervisors Serves");
         b4=new JButton("Exit the program");
+        for (String Title:changeMoviePlaceServes.getTitle()){
+            c1.addItem(Title);
+        }
+
+        for(String HallNum:changeMoviePlaceServes.getHallNum()){
+            c2.addItem(HallNum);
+        }
+
 
         l2.setBounds(670,220,250,60);
         c1.setBounds(520,270,210,30);
@@ -81,13 +92,12 @@ public class ChangeMoviePlace extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
 
-
-
+            changeMoviePlaceServes.ChangePlace(c2.getSelectedItem().toString(),c1.getSelectedItem().toString(),Action,email,d.toString(),"HallsSupervisor");
         }else if(e.getSource()==b2){
             fram.ShowPanal("Home");
 
         } else if (e.getSource()==b3) {
-           fram.ShowPanal("Hall Superviser");
+           fram.ShowPanal("Hall Supervisor");
 
         } else if (e.getSource()==b4) {
             System.exit(0);

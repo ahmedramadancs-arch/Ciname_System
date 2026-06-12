@@ -94,7 +94,7 @@ public class ChairManagement extends JPanel implements ActionListener {
         }else if(e.getSource()==b4){
            Fram.ShowPanal("Home");
         } else if (e.getSource()==b5) {
-           Fram.ShowPanal("Hall Superviser");
+           Fram.ShowPanal("Hall Supervisor");
         } else if (e.getSource()==b6) {
             System.exit(0);
         }

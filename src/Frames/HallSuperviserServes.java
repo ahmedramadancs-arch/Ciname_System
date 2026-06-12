@@ -25,7 +25,7 @@ public class HallSuperviserServes extends JPanel implements ActionListener {
         l1.setBounds(670,700,250,60);
         this.add(l1);
         l2=new JLabel("Hall Supervisor Serves");
-        String[] d={"add Hall","Remove Hall","Hall data display","Chair Management","Change Movie Place"};
+        String[] d={"add Hall","Remove Hall","Chair Management","Change Movie Place"};
         c=new JComboBox<>(d);
         b1=new JButton("Accessing this service");
         b2=new JButton("Exit the program");
@@ -64,11 +64,6 @@ public class HallSuperviserServes extends JPanel implements ActionListener {
                     RemoveHall removeHall=new RemoveHall(email,Action,firm);
                     firm.panel.add(removeHall,"Remove Hall");
                     firm.ShowPanal("Remove Hall");
-                    break;
-                case "Hall data display":
-                   HallDateSisplay hallDateSisplay= new HallDateSisplay(firm);
-                  // firm.panel.add(HallDateSisplay,"hall Display");
-                   firm.ShowPanal("hall Display");
                     break;
                 case "Chair Management":
                    ChairManagement chairManagement= new ChairManagement(email,Action,firm);

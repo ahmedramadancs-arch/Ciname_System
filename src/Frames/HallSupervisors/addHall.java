@@ -35,7 +35,7 @@ public class addHall extends JPanel implements ActionListener {
         t2=new JTextField("Hall Size");
         b1=new JButton("add Hall");
         b2=new JButton("Return to main menu");
-        b3=new JButton("Return to main of Admin Serves");
+        b3=new JButton("Return to main of Hall Supervisors Serves");
         b4=new JButton("Exit the program");
 
         l2.setBounds(700,220,250,60);

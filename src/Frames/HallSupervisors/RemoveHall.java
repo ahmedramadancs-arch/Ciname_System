@@ -42,7 +42,7 @@ public class RemoveHall extends JPanel implements ActionListener {
 
         b1=new JButton("Remove Hall");
         b2=new JButton("Return to main menu");
-        b3=new JButton("Return to main of Admin Serves");
+        b3=new JButton("Return to main of Hall Supervisors Serves");
         b4=new JButton("Exit the program");
 
         l2.setBounds(690,220,250,60);
@@ -91,7 +91,7 @@ public class RemoveHall extends JPanel implements ActionListener {
             fram.ShowPanal("Home");
 
         } else if (e.getSource()==b3) {
-          fram.ShowPanal("Hall Superviser");
+          fram.ShowPanal("Hall Supervisor");
 
         } else if (e.getSource()==b4) {
             System.exit(0);
