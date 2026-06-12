@@ -2,6 +2,7 @@ package Frames.HallSupervisors.ChairManagements;
 
 
 import Frames.*;
+import Serves.HallSupervisorServes.ChairManagementServes;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -19,12 +20,15 @@ public class RemoveSeat extends JPanel implements ActionListener {
     LocalDate d;
     MainFram fram;
 
+    ChairManagementServes chairManagementServes;
+
 
     public RemoveSeat(String Action,String Action1,String email,MainFram fram){
         this.Action=Action;
         this.Action1=Action1;
         this.email=email;
         this.fram=fram;
+        chairManagementServes=new ChairManagementServes(fram);
         d=LocalDate.now();
         this.setSize(2560,1440);
         this.setLayout(null);
@@ -42,9 +46,13 @@ public class RemoveSeat extends JPanel implements ActionListener {
         b4=new JButton("Exit the program");
         c3=new JComboBox<>();
 
+        for (String hallnum:chairManagementServes.gethallnum()){
+            c1.addItem(hallnum);
+        }
 
-       // c1.addActionListener(e -> updateC3());
-      //  c2.addActionListener(e -> updateC3());
+
+        c1.addActionListener(e -> chairManagementServes.updateC3(c3,c1,c2,c1.getSelectedItem().toString(),c2.getSelectedItem().toString()));
+        c2.addActionListener(e -> chairManagementServes.updateC3(c3,c1,c2,c1.getSelectedItem().toString(),c2.getSelectedItem().toString()) );
 
         l2.setBounds(700,220,250,60);
         c1.setBounds(460,270,210,30);
@@ -86,6 +94,7 @@ public class RemoveSeat extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
+            chairManagementServes.deleteSeat(c3.getSelectedItem().toString(),Action,email,d.toString(),"Hall Supervisors",Action1,c1.getSelectedItem().toString());
 
         }else if(e.getSource()==b2){
             fram.ShowPanal("Home");

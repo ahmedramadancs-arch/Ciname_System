@@ -1,6 +1,7 @@
 package Frames.HallSupervisors.ChairManagements;
 
 import Frames.MainFram;
+import Serves.HallSupervisorServes.ChairManagementServes;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -20,12 +21,14 @@ public class addSeat extends JPanel implements ActionListener {
     String email,Action2,Action;
     LocalDate d;
     MainFram fram;
+    ChairManagementServes chairManagementServes;
 
     public addSeat(String email,String Action ,String Action2,MainFram fram) {
         this.email=email;
         this.Action2=Action2;
         this.Action=Action;
         this.fram=fram;
+        chairManagementServes=new ChairManagementServes(fram);
         d=LocalDate.now();
         this.setSize(2560, 1440);
         this.setLayout(null);
@@ -45,6 +48,10 @@ public class addSeat extends JPanel implements ActionListener {
         String[] seatState = {"Available", "Unavailable"};
         c2 = new JComboBox<>(seatState);
         c3 = new JComboBox<>();
+
+        for(String hallnum:chairManagementServes.gethallnum()){
+            c3.addItem(hallnum);
+        }
 
 
         l2.setBounds(700, 220, 250, 60);
@@ -105,9 +112,8 @@ public class addSeat extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1) {
-
-
-
+            int numOfSeat=Integer.parseInt(t1.getText());
+            chairManagementServes.addSeat(numOfSeat,c3.getSelectedItem().toString(),c1.getSelectedItem().toString(),c2.getSelectedItem().toString(),"G",Action,email,d.toString(),"Hall Supervisors",Action2);
         } else if (e.getSource()==b2) {
            fram.ShowPanal("Home");
 

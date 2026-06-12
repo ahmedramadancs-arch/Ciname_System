@@ -5,6 +5,7 @@ import javax.swing.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 
 public class HallSuperviserDAO {
     Connection con;
@@ -97,19 +98,23 @@ public class HallSuperviserDAO {
         return -1;
     }
 
-    public String getSeatnum(int hallId){
+    public ArrayList<String> getSeatnum(int hallId){
         try {
+            ArrayList<String> Seatnum=new ArrayList<>();
             con=DateBaseConnection.getConnection();
             String sql2 = "SELECT SeatNumber FROM Seat WHERE HallID=?";
             PreparedStatement p2 = con.prepareStatement(sql2);
             p2.setInt(1, hallId);
             ResultSet rs3 = p2.executeQuery();
-            if(rs3.next()){
-                return rs3.getString("SeatNumber");
+            while (rs3.next()){
+               Seatnum.add(rs3.getString("SeatNumber"));
             }
+
             rs3.close();
             p2.close();
             DateBaseConnection.closedConnection();
+
+            return Seatnum;
 
 
         } catch (Exception e) {
@@ -118,7 +123,7 @@ public class HallSuperviserDAO {
             System.out.println(e);
             return null;
         }
-        return null;
+
     }
 
     public int SetSeatType(String SeatType,int hallId,String SeatNumber){
@@ -213,6 +218,58 @@ public class HallSuperviserDAO {
             p3.close();
             DateBaseConnection.closedConnection();
             return row;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
+
+        }
+    }
+
+    public ArrayList<String> getSeatWithhallId(String SeatType,int hallId){
+        try {
+            con=DateBaseConnection.getConnection();
+            ArrayList<String> Seatnum=new ArrayList<>();
+            String sql1 = "SELECT SeatNumber FROM Seat WHERE SeatType=? AND HallID=?";
+            PreparedStatement p1 = con.prepareStatement(sql1);
+            p1.setString(1,SeatType);
+            p1.setInt(2, hallId);
+            ResultSet rs1 = p1.executeQuery();
+
+            while (rs1.next()) {
+                Seatnum.add(rs1.getString("SeatNumber"));
+            }
+
+            rs1.close();
+            p1.close();
+            DateBaseConnection.closedConnection();
+            return Seatnum;
+
+        }catch (Exception e){
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return null;
+
+        }
+    }
+
+    public int setHallSizeWithDelete(int hallSize,String hallnum){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql3 = "UPDATE halls " + "SET hallSize=? " + "WHERE hallnumber=? ";
+
+            PreparedStatement p1 = con.prepareStatement(sql3);
+            p1.setInt(1, hallSize - 1);
+            p1.setString(2, hallnum);
+
+            int row=p1.executeUpdate();
+            p1.close();
+            DateBaseConnection.closedConnection();
+            return row;
+
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,"Sorry try again later");

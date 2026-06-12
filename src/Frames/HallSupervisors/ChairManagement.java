@@ -76,8 +76,8 @@ public class ChairManagement extends JPanel implements ActionListener {
         String Action2;
         if (e.getSource()==b1) {
             Action2=b1.getText();
-           addSeat addSeat= new addSeat(email,Action,Action2,Fram);
-            Fram.getPanel().add(addSeat,"add seat");
+            addSeat addSeat= new addSeat(email,Action,Action2,Fram);
+            Fram.getPanel().add(addSeat,"add Seat");
             Fram.ShowPanal("add Seat");
 
         } else if (e.getSource()==b2) {

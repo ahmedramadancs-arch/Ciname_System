@@ -2,7 +2,9 @@ package Frames.HallSupervisors.ChairManagements;
 
 
 
+import Frames.HallSuperviserServes;
 import Frames.MainFram;
+import Serves.HallSupervisorServes.ChairManagementServes;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -17,11 +19,14 @@ public class ChairAdjustement extends JPanel implements ActionListener {
     LocalDate d;
     JButton b1,b2,b3,b4;
     MainFram fram;
+    int hallId;
+    ChairManagementServes chairManagementServes;
     public ChairAdjustement(String email,String Action,String Action2,MainFram fram){
         this.email=email;
         this.Action=Action;
         this.Action2=Action2;
         this.fram=fram;
+        chairManagementServes=new ChairManagementServes(fram);
         d=LocalDate.now();
         this.setSize(2560,1440);
         this.setLayout(null);
@@ -38,6 +43,24 @@ public class ChairAdjustement extends JPanel implements ActionListener {
         b2 = new JButton("Return to main menu");
         b3 = new JButton("Return to main of Hall Supervisors Serves");
         b4 = new JButton("Exit the program");
+
+        for (String halls:chairManagementServes.gethallnum()){
+            c1.addItem(halls);
+        }
+
+        c1.addActionListener(e -> {
+            c2.removeAllItems();
+
+             hallId=chairManagementServes.getHallId(c1.getSelectedItem().toString());
+
+            for (String hallnum:chairManagementServes.getSeatnum(hallId)) {
+                c2.addItem(hallnum);
+            }
+
+
+        });
+
+
 
 
 
@@ -82,8 +105,7 @@ public class ChairAdjustement extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
-
-
+            chairManagementServes.ChairAdjstement(c3.getSelectedItem().toString(),hallId,c2.getSelectedItem().toString(),Action,email,d.toString(),"HallsSupervisor",Action2);
         } else if (e.getSource()==b2) {
            fram.ShowPanal("Home");
 
