@@ -72,7 +72,7 @@ public class BookingTicketPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
-            
+
 
         }else if (e.getSource()==b2){
             System.exit(0);
