@@ -35,4 +35,39 @@ public class CustomerDAO {
             return null;
         }
     }
+
+
+    public String getPhone(String email){
+        try {
+            con=DateBaseConnection.getConnection();
+            String sql="SELECT Phone FROM AdmainRegister WHERE email=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,email);
+            ResultSet rs=p.executeQuery();
+            String Phone;
+            if(rs.next()){
+                Phone=rs.getString("Phone");
+            }else {
+                Phone=null;
+            }
+            rs.close();
+            p.close();
+            DateBaseConnection.closedConnection();
+            return Phone;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again Later");
+
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.exit(0);
+            return null;
+        }
+    }
+
+    
+
+
+
+
 }
