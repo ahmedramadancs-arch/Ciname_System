@@ -15,11 +15,12 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
     JLabel l1,l2;
     JComboBox<String>c;
     JButton b1,b2,b3;
-    String Action;
+    String Action,email;
     MainFram firm;
 
-    public CustomerSrevesPanal(MainFram firm){
+    public CustomerSrevesPanal(MainFram firm,String email){
         this.firm=firm;
+        this.email=email;
         this.setSize(2560, 1440);
         this.setLayout(null);
         l1=new JLabel("Created by Ahmed Ramadan");
@@ -66,7 +67,7 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
             Action=c.getSelectedItem().toString();
             switch (Action){
                 case "Booking Ticket":
-                    BookingTicketPanal bookingTicketPanal=new BookingTicketPanal(firm);
+                    BookingTicketPanal bookingTicketPanal=new BookingTicketPanal(firm,email,Action);
                     firm.panel.add(bookingTicketPanal,"Booking Ticket");
                     firm.ShowPanal("Booking Ticket");
                     break;

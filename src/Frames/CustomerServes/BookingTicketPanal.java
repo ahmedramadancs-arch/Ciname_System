@@ -6,6 +6,7 @@ import Serves.CustomerServes.BookingTicketServes;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 
 public class BookingTicketPanal extends JPanel implements ActionListener {
     MainFram fram;
@@ -13,9 +14,16 @@ public class BookingTicketPanal extends JPanel implements ActionListener {
     JButton b1,b2,b3,b4;
     JLabel l1,l2;
     BookingTicketServes bookingTicketServes;
-    public BookingTicketPanal(MainFram fram){
+    String email;
+    String Action;
+    LocalDate d;
+    public BookingTicketPanal(MainFram fram,String email,String Action){
         this.fram=fram;
-        bookingTicketServes=new BookingTicketServes();
+        this.email=email;
+        this.Action=Action;
+        d=LocalDate.now();
+
+        bookingTicketServes=new BookingTicketServes(fram);
         this.setSize(2560,1440);
         this.setLayout(null);
         c1=new JComboBox<>();
@@ -72,7 +80,7 @@ public class BookingTicketPanal extends JPanel implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
-
+            bookingTicketServes.addBooking(email,c1.getSelectedItem().toString(),c2.getSelectedItem().toString(),Action,d.toString(),"Customer");
 
         }else if (e.getSource()==b2){
             System.exit(0);

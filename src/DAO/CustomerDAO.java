@@ -8,9 +8,8 @@ import java.sql.ResultSet;
 public class CustomerDAO {
     Connection con;
 
-    public String getHallId(String Movie){
+    public String getHallId(String Movie,Connection con){
         try {
-            con=DateBaseConnection.getConnection();
             String sql="SELECT hallId FROM Movie WHERE Title=?";
             PreparedStatement p1= con.prepareStatement(sql);
             p1.setString(1,Movie);
@@ -23,7 +22,6 @@ public class CustomerDAO {
             }
             rs.close();
             p1.close();
-            DateBaseConnection.closedConnection();
             return hallId;
 
 
@@ -37,10 +35,9 @@ public class CustomerDAO {
     }
 
 
-    public String getPhone(String email){
+    public String getPhone(String email,Connection con){
         try {
-            con=DateBaseConnection.getConnection();
-            String sql="SELECT Phone FROM AdmainRegister WHERE email=?";
+            String sql="SELECT Phone FROM CustomerRegisterTable WHERE email=?";
             PreparedStatement p=con.prepareStatement(sql);
             p.setString(1,email);
             ResultSet rs=p.executeQuery();
@@ -52,7 +49,6 @@ public class CustomerDAO {
             }
             rs.close();
             p.close();
-            DateBaseConnection.closedConnection();
             return Phone;
 
         } catch (Exception e) {
@@ -64,6 +60,76 @@ public class CustomerDAO {
             return null;
         }
     }
+
+    public String getDateMovie(String Title,Connection con){
+        try {
+            String sql="SELECT showTime FROM Movie WHERE Title=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,Title);
+            ResultSet rs=p.executeQuery();
+
+            String Date=null;
+
+            if (rs.next()){
+                Date=rs.getString("showTime");
+            }
+
+            rs.close();
+            p.close();
+            return Date;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again Later");
+
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.exit(0);
+            return null;
+        }
+    }
+
+    public void addBookingDAO(String email,String Phone,String MovieTitle,String SeatNumber,String hall,String dateMovie,Connection con){
+        try {
+            String sql="INSERT INTO Booking(email,Phone,MovieTitle,SeatNumber,hall,dateMovie) VALUES(?,?,?,?,?,?)";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,email);
+            p.setString(2,Phone);
+            p.setString(3,MovieTitle);
+            p.setString(4,SeatNumber);
+            p.setString(5,hall);
+            p.setString(6,dateMovie);
+            p.executeUpdate();
+
+            p.close();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again Later");
+
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.exit(0);
+        }
+    }
+    public void addAction(String Action ,String email,String Date,String user,Connection con){
+        try {
+
+            String sql5 = "INSERT INTO Actions" + "(Action,email,Date,user)" + "VALUES(?,?,?,?)";
+            PreparedStatement p5 = con.prepareStatement(sql5);
+            p5.setString(1, Action);
+            p5.setString(2, email);
+            p5.setString(3, Date);
+            p5.setString(4, user);
+            p5.executeUpdate();
+
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+        }
+    }
+
+
 
     
 
