@@ -61,6 +61,7 @@ public class BookingTicketServes {
             con.commit();
 
             JOptionPane.showMessageDialog(null,"Booking Ticket Successfully");
+            JOptionPane.showMessageDialog(null,"Booking details \nemail:"+email+"\nPhone:"+Phone+"\nMovie Title:"+Movie+"\nHall:"+hallnum+"\nSeat Number:"+SeatNum+"\nShow Time:"+Date);
             JOptionPane.showMessageDialog(null,"Now Go to Customer Serves");
             fram.ShowPanal("Customer");
 
