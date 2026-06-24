@@ -102,9 +102,10 @@ public class HallSuperviserDAO {
         try {
             ArrayList<String> Seatnum=new ArrayList<>();
             con=DateBaseConnection.getConnection();
-            String sql2 = "SELECT SeatNumber FROM Seat WHERE HallID=?";
+            String sql2 = "SELECT SeatNumber FROM Seat WHERE HallID=? AND SeatState=?";
             PreparedStatement p2 = con.prepareStatement(sql2);
             p2.setInt(1, hallId);
+            p2.setString(2,"Available");
             ResultSet rs3 = p2.executeQuery();
             while (rs3.next()){
                Seatnum.add(rs3.getString("SeatNumber"));

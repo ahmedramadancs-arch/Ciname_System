@@ -72,7 +72,7 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
                     firm.ShowPanal("Booking Ticket");
                     break;
                 case "Cancel Booking":
-                    CancelBookingPanal cancelBookingPanal=new CancelBookingPanal(firm);
+                    CancelBookingPanal cancelBookingPanal=new CancelBookingPanal(firm,email,Action);
                     firm.panel.add(cancelBookingPanal,"Cancel Booking");
                     firm.ShowPanal("Cancel Booking");
 

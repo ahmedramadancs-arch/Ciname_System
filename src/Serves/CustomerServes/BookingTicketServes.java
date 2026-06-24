@@ -17,6 +17,7 @@ public class BookingTicketServes {
     CustomerDAO customerDAO=new CustomerDAO();
     Connection con;
     MainFram fram;
+    int hallId;
 
     public BookingTicketServes(MainFram fram){
         this.fram=fram;
@@ -35,7 +36,7 @@ public class BookingTicketServes {
         }
 
         String hallnum=customerDAO.getHallId(Movie,con);
-        int hallId=hallSuperviserDAO.getHallId(hallnum);
+        hallId=hallSuperviserDAO.getHallId(hallnum);
         for(String Seat:hallSuperviserDAO.getSeatnum(hallId)){
             c2.addItem(Seat);
         }
@@ -58,10 +59,12 @@ public class BookingTicketServes {
             customerDAO.addBookingDAO(email,Phone,Movie,SeatNum,hallnum,Date,con);
 
             customerDAO.addAction(Action,email,Date2,user,con);
+            customerDAO.SetSeatStatue(SeatNum,con,"unavailable",hallId);
+            int BookingId=customerDAO.getBookingId(SeatNum,con);
             con.commit();
 
             JOptionPane.showMessageDialog(null,"Booking Ticket Successfully");
-            JOptionPane.showMessageDialog(null,"Booking details \nemail:"+email+"\nPhone:"+Phone+"\nMovie Title:"+Movie+"\nHall:"+hallnum+"\nSeat Number:"+SeatNum+"\nShow Time:"+Date);
+            JOptionPane.showMessageDialog(null,"Booking details \nBooking ID:"+BookingId+" \nemail:"+email+"\nPhone:"+Phone+"\nMovie Title:"+Movie+"\nHall:"+hallnum+"\nSeat Number:"+SeatNum+"\nShow Time:"+Date);
             JOptionPane.showMessageDialog(null,"Now Go to Customer Serves");
             fram.ShowPanal("Customer");
 

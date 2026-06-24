@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 
 public class CustomerDAO {
     Connection con;
@@ -129,11 +130,149 @@ public class CustomerDAO {
         }
     }
 
+    public void SetSeatStatue(String Seatnum,Connection con,String SeatStatue,int Hallid){
+        try {
+            String sql="UPDATE Seat "+"SET SeatState=? "+"WHERE SeatNumber=? AND HallID=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,SeatStatue);
+            p.setString(2,Seatnum);
+            p.setInt(3,Hallid);
+            p.executeUpdate();
+            p.close();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+        }
+    }
+
+    public int getBookingId(String SeatNum,Connection con){
+        try {
+            String sql="SELECT BookingId FROM Booking WHERE SeatNumber=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,SeatNum);
+            ResultSet rs=p.executeQuery();
+            if(rs.next()){
+                return rs.getInt("BookingId");
+            }else {
+                return 0;
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
+        }
+    }
+
+    public ArrayList<Integer> getBookingIdArraylist(String email){
+        con=DateBaseConnection.getConnection();
+        ArrayList<Integer> BookingId=new ArrayList<>();
+        try {
+            String sql="SELECT BookingId FROM Booking WHERE email=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,email);
+            ResultSet rs=p.executeQuery();
+            while (rs.next()){
+                BookingId.add(rs.getInt("BookingId"));
+            }
+            rs.close();
+            p.close();
+            DateBaseConnection.closedConnection();
+            return BookingId;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return null;
+        }
+    }
+
+    public int CancelBooking(int BookingId){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="DELETE FROM Booking WHERE BookingId=?";
+            PreparedStatement p= con.prepareStatement(sql);
+            p.setInt(1,BookingId);
+            int row=p.executeUpdate();
+            p.close();
+            DateBaseConnection.closedConnection();
+            return row;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
+        }
+
+    }
+
+    public ResultSet getBookingDetails(int BookingId){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="SELECT "+"MovieTitle,SeatNumber,hall,dateMovie "+"FROM Booking WHERE BookingId=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setInt(1,BookingId);
+            ResultSet rs=p.executeQuery();
+            DateBaseConnection.closedConnection();
+            return rs;
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return null;
+        }
+    }
+    public void SetSeatStatue(String Seatnum,String SeatStatue,int Hallid){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="UPDATE Seat "+"SET SeatState=? "+"WHERE SeatNumber=? AND HallID=?";
+            PreparedStatement p=con.prepareStatement(sql);
+            p.setString(1,SeatStatue);
+            p.setString(2,Seatnum);
+            p.setInt(3,Hallid);
+            p.executeUpdate();
+            p.close();
+            DateBaseConnection.closedConnection();
 
 
-    
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+        }
+    }
+    public int getHallId(String hall){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="SELECT hallId FROM halls WHERE hallnumber=?";
+            PreparedStatement p1= con.prepareStatement(sql);
+            p1.setString(1,hall);
+            ResultSet rs=p1.executeQuery();
+            int hallId;
+            if(rs.next()){
+                hallId=rs.getInt("hallId");
+            }else {
+                hallId=0;
+            }
+            rs.close();
+            p1.close();
+            DateBaseConnection.closedConnection();
+            return hallId;
 
 
-
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again Later");
+            //System.exit(0);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            return 0;
+        }
+    }
 
 }
