@@ -16,15 +16,15 @@ public class addHallServes {
 
 
           for(int i=0;i<numOfSeat/4;i++){
-              hallSuperviserDAO.addSeat(i+1,"VIP",hallId,"Available","V-");
+              hallSuperviserDAO.addSeat(i+1,"VIP",hallId,"V-");
 
           }
           for (int i=0;i<numOfSeat/4;i++){
-              hallSuperviserDAO.addSeat(i+1,"Premium",hallId,"Available","B-");
+              hallSuperviserDAO.addSeat(i+1,"Premium",hallId,"B-");
 
           }
           for(int i=0;i<numOfSeat/2;i++){
-              hallSuperviserDAO.addSeat(i+1,"Regular",hallId,"Available","R-");
+              hallSuperviserDAO.addSeat(i+1,"Regular",hallId,"R-");
 
           }
 

@@ -18,7 +18,6 @@ public class ChairManagementServes {
         this.firm=fram;
     }
 
-    //add Seat Serves
     public void addSeat(int numOfSeat,String hallnum,String SeatType,String SeatState,String Seat,String Action ,String email,String Date,String user,String Action2){
 
         int hallId=hallSuperviserDAO.getHallId(hallnum);
@@ -28,7 +27,7 @@ public class ChairManagementServes {
 
         if(row>0) {
             for (int i=1;i<=numOfSeat;i++) {
-                hallSuperviserDAO.addSeat(i,SeatType,hallId,SeatState,Seat);
+                hallSuperviserDAO.addSeat(i,SeatType,hallId,Seat);
             }
 
             adminDAO.addAction(Action+"."+Action2,email,Date,user);

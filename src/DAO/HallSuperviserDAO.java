@@ -54,15 +54,14 @@ public class HallSuperviserDAO {
         }
     }
 
-    public void addSeat(int i,String SeatType,int hallId,String SeatState,String Seat){
+    public void addSeat(int i,String SeatType,int hallId,String Seat){
         try {
             con=DateBaseConnection.getConnection();
-            String sql3="INSERT INTO Seat "+"(SeatNumber,SeatType,HallID,SeatState) "+"VALUES (?,?,?,?)";
+            String sql3="INSERT INTO Seat "+"(SeatNumber,SeatType,HallID) "+"VALUES (?,?,?)";
             PreparedStatement p2= con.prepareStatement(sql3);
             p2.setString(1,Seat +i);
             p2.setString(2,SeatType);
             p2.setInt(3,hallId);
-            p2.setString(4,SeatState);
             p2.executeUpdate();
             p2.close();
             DateBaseConnection.closedConnection();

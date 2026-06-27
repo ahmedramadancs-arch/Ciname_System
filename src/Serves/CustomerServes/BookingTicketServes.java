@@ -55,11 +55,12 @@ public class BookingTicketServes {
             String Phone=customerDAO.getPhone(email,con);
             String hallnum=customerDAO.getHallId(Movie,con);
             String Date= customerDAO.getDateMovie(Movie,con);
+            int MovieId=adminDAO.MovieId(Movie);
 
             customerDAO.addBookingDAO(email,Phone,Movie,SeatNum,hallnum,Date,con);
 
             customerDAO.addAction(Action,email,Date2,user,con);
-            customerDAO.SetSeatStatue(SeatNum,con,"unavailable",hallId);
+            customerDAO.SetSeatStatue(SeatNum,con,"unavailable",hallId,MovieId);
             int BookingId=customerDAO.getBookingId(SeatNum,con);
             con.commit();
 
@@ -70,7 +71,7 @@ public class BookingTicketServes {
 
         } catch (SQLException e) {
             try {
-                con.rollback(); // إلغاء كل العمليات
+                con.rollback();
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }

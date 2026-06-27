@@ -1,6 +1,7 @@
 package Serves.AdminServes;
 
 import DAO.AdminDAO;
+import DAO.HallSuperviserDAO;
 import Frames.MainFram;
 import com.toedter.calendar.JDateChooser;
 
@@ -16,6 +17,7 @@ import javax.swing.*;
 public class addMovie {
 
     AdminDAO adminDAO=new AdminDAO();
+    HallSuperviserDAO hallSuperviserDAO=new HallSuperviserDAO();
     MainFram firm;
 
     public addMovie(MainFram firm){
@@ -56,6 +58,18 @@ public class addMovie {
 
     public ArrayList<String> getHallnum(){
         return adminDAO.gethallnumber();
+    }
+
+    public void addSeatMovie(String title,String hallnum,String Status){
+        int MovieId=adminDAO.MovieId(title);
+        int hallId=hallSuperviserDAO.getHallId(hallnum);
+        ArrayList<ArrayList> list=adminDAO.SeatQuary(hallId);
+
+        ArrayList<String> SeatNumber=list.get(0);
+        ArrayList<String > SeatState=list.get(1);
+
+        adminDAO.addSeatMovieDAO(SeatNumber,SeatState,hallId,MovieId,Status);
+
     }
 
 

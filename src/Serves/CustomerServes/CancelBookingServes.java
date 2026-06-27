@@ -30,9 +30,12 @@ public class CancelBookingServes {
                 hall = rs.getString("hall");
                 dateMovie = rs.getString("dateMovie");
             }
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
+        int MovieId=adminDAO.MovieId(MovieTitle);
 
         int result = JOptionPane.showConfirmDialog(
                 null,
@@ -50,7 +53,7 @@ public class CancelBookingServes {
            if(row>0) {
                adminDAO.addAction(Action, email, Date, user);
                int hallId = customerDAO.getHallId(hall);
-               customerDAO.SetSeatStatue(Seatnum, "Available", hallId);
+               customerDAO.SetSeatStatue(Seatnum, "Available", hallId,MovieId);
                JOptionPane.showMessageDialog(null, "Cancel Booking Successfully");
                JOptionPane.showMessageDialog(null, "Now Go to Customer Serves");
                fram.ShowPanal("Customer");

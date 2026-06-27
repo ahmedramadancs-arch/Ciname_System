@@ -199,6 +199,87 @@ public class AdminDAO {
         }
     }
 
+    public int MovieId(String title){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="SELECT MovieId FROM Movie WHERE Title=?";
+            PreparedStatement p= con.prepareStatement(sql);
+            p.setString(1,title);
+            ResultSet rs=p.executeQuery();
+            if(rs.next()){
+                return rs.getInt("MovieId");
+            }else {
+                return 0;
+            }
+
+
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return 0;
+        }
+    }
+
+    public ArrayList SeatQuary(int hallId){
+        ArrayList<String > list=new ArrayList<>();
+        ArrayList<String > list2=new ArrayList<>();
+        ArrayList<ArrayList > MainList=new ArrayList<>();
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="SELECT "+"SeatNumber,SeatType "+"FROM Seat WHERE HallID=?";
+            PreparedStatement p= con.prepareStatement(sql);
+            p.setInt(1,hallId);
+            ResultSet rs=p.executeQuery();
+
+            while (rs.next()){
+                list.add(rs.getString("SeatNumber"));
+                list2.add(rs.getString("SeatType"));
+
+            }
+
+            MainList.add(list);
+            MainList.add(list2);
+            rs.close();
+            p.close();
+            DateBaseConnection.closedConnection();
+            return MainList;
+
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+            return null;
+        }
+    }
+
+    public void addSeatMovieDAO(ArrayList<String> Seatnum,ArrayList<String> SeatType,int hallId,int MovieId,String Status){
+        con=DateBaseConnection.getConnection();
+        try {
+            String sql="INSERT INTO SeatMovie (SeatName,SeatType,MovieId,HallId,SeatStatus) VALUES (?,?,?,?,?)";
+            PreparedStatement p=con.prepareStatement(sql);
+
+            for (int i=0;i<Seatnum.size();i++){
+                p.setString(1,Seatnum.get(i));
+                p.setString(2,SeatType.get(i));
+                p.setInt(3,MovieId);
+                p.setInt(4,hallId);
+                p.setString(5,Status);
+                p.executeUpdate();
+            }
+
+            DateBaseConnection.closedConnection();
+            p.close();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null,"Sorry try again later");
+            System.exit(0);
+            System.out.println(e);
+        }
+    }
+
 
 
 }

@@ -130,13 +130,14 @@ public class CustomerDAO {
         }
     }
 
-    public void SetSeatStatue(String Seatnum,Connection con,String SeatStatue,int Hallid){
+    public void SetSeatStatue(String Seatnum,Connection con,String SeatStatue,int Hallid,int MovieId){
         try {
-            String sql="UPDATE Seat "+"SET SeatState=? "+"WHERE SeatNumber=? AND HallID=?";
+            String sql="UPDATE SeatMovie "+"SET SeatStatus=? "+"WHERE SeatNumber=? AND HallID=? AND MovieId=?";
             PreparedStatement p=con.prepareStatement(sql);
             p.setString(1,SeatStatue);
             p.setString(2,Seatnum);
             p.setInt(3,Hallid);
+            p.setInt(4,MovieId);
             p.executeUpdate();
             p.close();
 
@@ -228,14 +229,15 @@ public class CustomerDAO {
             return null;
         }
     }
-    public void SetSeatStatue(String Seatnum,String SeatStatue,int Hallid){
+    public void SetSeatStatue(String Seatnum,String SeatStatue,int Hallid,int MovieId){
         con=DateBaseConnection.getConnection();
         try {
-            String sql="UPDATE Seat "+"SET SeatState=? "+"WHERE SeatNumber=? AND HallID=?";
+            String sql="UPDATE SeatMovie "+"SET SeatStatus=? "+"WHERE SeatNumber=? AND HallID=? AND MovieId=?";
             PreparedStatement p=con.prepareStatement(sql);
             p.setString(1,SeatStatue);
             p.setString(2,Seatnum);
             p.setInt(3,Hallid);
+            p.setInt(4,MovieId);
             p.executeUpdate();
             p.close();
             DateBaseConnection.closedConnection();

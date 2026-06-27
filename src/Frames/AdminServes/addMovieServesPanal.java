@@ -151,6 +151,8 @@ public class addMovieServesPanal extends JPanel implements ActionListener {
         if (e.getSource() == b1) {
             try {
                 addMovie1.addMovie(date,t1.getText(),c1.getSelectedItem().toString(),t2.getText(),t3.getText(),email,c2.getSelectedItem().toString(),Action);
+                addMovie1.addSeatMovie(t1.getText(),c2.getSelectedItem().toString(),"Available");
+
             } catch (ParseException ex) {
                 JOptionPane.showMessageDialog(null,"Sorry try again Later");
                 System.exit(0);

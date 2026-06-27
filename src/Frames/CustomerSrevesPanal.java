@@ -3,11 +3,9 @@ package Frames;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import Frames.*;
+
 import Frames.CustomerServes.BookingTicketPanal;
 import Frames.CustomerServes.CancelBookingPanal;
-import Frames.CustomerServes.ShowAllBookingPanal;
-import Frames.CustomerServes.ShowAllMoviePanal;
 
 
 public class CustomerSrevesPanal extends JPanel implements ActionListener {
@@ -27,7 +25,7 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
         l1.setBounds(670,700,250,60);
         this.add(l1);
         l2=new JLabel("Customer Serves");
-        String[] d={"Booking Ticket","Cancel Booking","Show all the movies","Show all Your Booking"};
+        String[] d={"Booking Ticket","Cancel Booking"};
         c=new JComboBox<>(d);
         b1=new JButton("Accessing this service");
         b2=new JButton("Exit the program");
@@ -65,28 +63,17 @@ public class CustomerSrevesPanal extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==b1){
             Action=c.getSelectedItem().toString();
-            switch (Action){
+            switch (Action) {
                 case "Booking Ticket":
-                    BookingTicketPanal bookingTicketPanal=new BookingTicketPanal(firm,email,Action);
-                    firm.panel.add(bookingTicketPanal,"Booking Ticket");
+                    BookingTicketPanal bookingTicketPanal = new BookingTicketPanal(firm, email, Action);
+                    firm.panel.add(bookingTicketPanal, "Booking Ticket");
                     firm.ShowPanal("Booking Ticket");
                     break;
                 case "Cancel Booking":
-                    CancelBookingPanal cancelBookingPanal=new CancelBookingPanal(firm,email,Action);
-                    firm.panel.add(cancelBookingPanal,"Cancel Booking");
+                    CancelBookingPanal cancelBookingPanal = new CancelBookingPanal(firm, email, Action);
+                    firm.panel.add(cancelBookingPanal, "Cancel Booking");
                     firm.ShowPanal("Cancel Booking");
 
-                    break;
-                case "Show all the movies":
-                    ShowAllMoviePanal showAllTheMoviePanal=new ShowAllMoviePanal(firm);
-                    firm.panel.add(showAllTheMoviePanal,"Show Movie");
-                    firm.ShowPanal("Show Movie");
-
-                    break;
-                case "Show all Your Booking":
-                    ShowAllBookingPanal showAllBookingPanal=new ShowAllBookingPanal(firm);
-                    firm.panel.add(showAllBookingPanal,"Show Booking");
-                    firm.ShowPanal("Show Booking");
                     break;
             }
 
